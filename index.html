@@ -1,865 +1,352 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sai Rohit Muralikrishnan</title>
-    <meta name="author" content="Sai Rohit Muralikrishnan">
-    <link rel="shortcut icon" href="images/favicon/favicon.ico" type="image/x-icon">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sai Rohit Muralikrishnan</title>
+  <meta name="author" content="Sai Rohit Muralikrishnan">
+  <meta name="description" content="Sai Rohit Muralikrishnan is a research engineer at UIUC RailTEC working on robotics, computer vision and autonomous systems.">
+  <meta property="og:title" content="Sai Rohit Muralikrishnan">
+  <meta property="og:description" content="Research engineer working on robotics, computer vision and autonomous systems.">
+  <link rel="icon" href="media/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Overpass:wght@600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar solid">
+  <nav>
+    <a class="brand" href="#top"><svg viewBox="0 0 18 18" aria-hidden="true"><path stroke="#4c9468" d="m6.5 11.5-4 4"/><path stroke="#c65b4e" d="M6.5 11.5H16"/><path stroke="#3f78ad" d="M6.5 11.5V2"/></svg>Sai Rohit</a>
+    <a href="#projects">Projects</a>
+    <a href="#papers">Papers</a>
+    <a href="#experience">Experience</a>
+    <a href="data/Resume.pdf">CV</a>
+  </nav>
+</header>
 
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        font-family: Arial, sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: #f4f4f9;
-      }
-
-      .profile {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 20px;
-      }
-
-      .profile p {
-        margin: 10px 0;
-      }
-
-      .profile img {
-        width: 100%;
-        max-width: 100%;
-        object-fit: cover;
-        border-radius: 50%;
-      }
-
-      .profile-table {
-        width: 100%;
-        border: 0px;
-        border-spacing: 0px;
-        margin: 0 auto;
-      }
-
-      .profile .name {
-        text-align: center;
-        font-size: 2em;
-        font-weight: bold;
-        margin-bottom: 20px;
-      }
-
-      /* Timeline styling */
-      .timeline {
-        position: relative;
-        max-width: 900px;
-        margin: 40px auto;
-      }
-
-      .timeline::after {
-        content: '';
-        position: absolute;
-        width: 6px;
-        background-color: #4CAF50;
-        top: 0;
-        bottom: 0;
-        left: 50%;
-        margin-left: -3px;
-      }
-
-      .container {
-        padding: 10px 40px;
-        position: relative;
-        width: 50%;
-      }
-
-      .left {
-        left: 0;
-      }
-
-      .right {
-        left: 50%;
-      }
-
-      .circle {
-        position: absolute;
-        width: 50px; /* Increased size for better visibility */
-        height: 50px;
-        background-color: white;
-        border: 5px solid #4CAF50; /* Thicker border for emphasis */
-        border-radius: 50%;
-        top: 0; /* Adjusted for better alignment */
-        z-index: 1;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Added shadow for depth */
-        transform: translateY(-50%); /* Center circle on timeline */
-      }
-
-      .circle img {
-        width: 30px; /* Adjusted size for a better fit */
-        height: 30px;
-        border-radius: 50%;
-      }
-
-      .left .circle {
-        right: -22px; /* Adjust for left-aligned containers */
-      }
-
-      .right .circle {
-        left: -22px; /* Adjust for right-aligned containers */
-      }
-
-      .content {
-        padding: 20px;
-        background-color: white;
-        position: relative;
-        border-radius: 6px;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      }
-
-      .container.left .content {
-        margin-left: 0;
-        text-align: right;
-      }
-
-      .container.right .content {
-        margin-left: auto;
-      }
-
-      .date {
-        font-size: 1.2em;
-        margin-bottom: 10px;
-        font-weight: bold;
-        color: #4CAF50;
-      }
-
-      .description {
-        font-size: 1em;
-      }
-
-      .tag {
-        display: inline-block;
-        padding: 3px 8px;
-        background-color: #333;
-        color: white;
-        border-radius: 5px;
-        font-size: 0.8em;
-        margin: 5px 5px 0 0;
-      }
-
-      .contact-links {
-        text-align: center;
-        margin-top: 20px;
-      }
-
-      .contact-links a {
-        margin: 0 10px;
-        text-decoration: none;
-        color: #4CAF50;
-        font-size: 1.1em;
-      }
-
-      /* =========================
-         Projects Section Styling
-         ========================= */
-      .projects-container {
-        max-width: 900px;
-        margin: 40px auto;
-        padding: 0 20px;
-      }
-
-      .project-item {
-        display: flex;
-        background-color: #fff;
-        margin-bottom: 20px;
-        padding: 20px;
-        border-radius: 8px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      }
-
-      .project-thumbnail {
-        margin-right: 20px;
-      }
-
-      /* Force uniform 16:9 images, bigger size */
-      .project-thumbnail img {
-        width: 400px;      /* bigger fixed width */
-        height: 225px;     /* matching 16:9 ratio -> 400:225 */
-        object-fit: cover; /* crop edges to maintain ratio */
-        border-radius: 4px;
-      }
-
-      .project-details {
-        flex: 1; /* Fill remaining horizontal space */
-      }
-
-      .project-title {
-        font-size: 18px;
-        line-height: 1.3;
-        margin: 0 0 6px;
-        color: #0066cc;
-      }
-
-      .authors {
-        margin: 0 0 10px;
-        font-size: 14px;
-        color: #333;
-      }
-
-      .links a {
-        text-decoration: none;
-        color: #0066cc;
-        margin-right: 10px;
-      }
-      .links a:hover {
-        text-decoration: underline;
-      }
-
-      /* Optional separate styling for a "section title" */
-      .section-title {
-        font-size: 28px;
-        font-weight: bold;
-        color: #333;
-        text-align: left;
-        margin-bottom: 20px;
-      }
-
-      /* Responsive stacking for smaller screens */
-      @media (max-width: 768px) {
-        .project-item {
-          flex-direction: column;
-          align-items: center;
-        }
-        .project-thumbnail {
-          margin-right: 0;
-          margin-bottom: 10px;
-        }
-        /* On small screens, let image be flexible again */
-        .project-thumbnail img {
-          width: 100%;
-          height: auto;
-        }
-      }
-
-      /* =========================
-         Skills Section Styling
-         ========================= */
-      .skills-container {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-      }
-
-      .skill-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        width: 120px;
-        padding: 15px;
-        border-radius: 8px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        background-color: #fff;
-        transition: transform 0.2s ease-in-out;
-      }
-
-      .skill-card:hover {
-        transform: translateY(-10px);
-      }
-
-      .skill-card img {
-        width: 48px;
-        height: 48px;
-      }
-
-      .skill-card p {
-        margin-top: 10px;
-        font-size: 16px;
-        font-weight: bold;
-        text-align: center;
-      }
-
-      h2 {
-        font-size: 28px;
-        font-weight: bold;
-        color: #333;
-        text-align: left;
-        margin-bottom: 20px;
-      }
-
-      @media only screen and (max-width: 768px) {
-        .profile {
-          padding: 10px;
-        }
-
-        .profile img {
-          width: 80%;
-          margin: 0 auto;
-        }
-
-        /* For smaller screens, stack timeline items vertically */
-        .timeline::after {
-          left: 20px;
-        }
-
-        .container {
-          width: 100%;
-          padding-left: 20px;
-          padding-right: 20px;
-        }
-
-        .left, .right {
-          left: 0;
-          width: 100%;
-        }
-
-        .circle {
-          left: -25px; /* Center the circles in mobile view */
-        }
-
-        .content {
-          padding: 15px;
-          margin-left: 0;
-          text-align: left;
-        }
-
-        .contact-links a {
-          display: block;
-          margin-bottom: 10px;
-        }
-
-        .skills-container {
-          justify-content: center; /* Center skills on smaller screens */
-        }
-
-        .skill-card {
-          width: 45%;
-          margin-bottom: 15px;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-
-    <!-- Personal Profile Section -->
-    <div class="profile">
-      <table class="profile-table">
-        <tr>
-          <td style="padding:2.5%;width:63%;vertical-align:middle">
-            <p class="name">Sai Rohit Muralikrishnan</p>
-            <p>
-              I am a first-year graduate student at the 
-              <a href="https://illinois.edu/">University of Illinois Urbana-Champaign</a>, 
-              majoring in Autonomy and Robotics. I do research on scalable 
-              multi-robot task and motion planning (TAMP) algorithms at the 
-              <a href="https://parasollab.web.illinois.edu/">Parasol Lab</a>.
-            </p>
-            <p>
-              Previously, I worked as a Machine Learning Engineer at 
-              <a href="https://www.capestart.com/">CapeStart</a>, developing text 
-              summarization pipelines for medical research articles using large 
-              language models like GPT-4 and LangChain.
-            </p>
-            <p>
-              I received my Bachelor's degree in Mechanical Engineering from 
-              <a href="https://vit.ac.in/">Vellore Institute of Technology</a>, 
-              where I was advised by 
-              <a href="https://www.linkedin.com/in/arockia-selvakumar-arockia-doss-13804455/">
-                Professor Arockia Selvakumar Arockia Doss
-              </a>.
-            </p>
-            <p>
-              My research interests lie in the intersection of machine learning, 
-              robotics, and computer vision, focusing on developing deployable 
-              autonomous systems.
-            </p>
-            <div class="contact-links">
-              <a href="mailto:srm17@illinois.edu">Email</a> / 
-              <a href="data/resume-sairohit.pdf">CV</a> / 
-              <a href="tel:+19198678041">Phone</a> / 
-              <a href="https://github.com/RohitMurali18/">Github</a> / 
-              <a href="https://www.linkedin.com/in/sai-rohit-murali/">LinkedIn</a>
-            </div>
-          </td>
-          <td style="padding:2.5%;width:40%;max-width:40%">
-            <a href="images/sai2.jpg">
-              <img src="images/sai2.jpg" alt="Sai Rohit's profile photo">
-            </a>
-          </td>
-        </tr>
-      </table>
+<main id="top">
+  <div class="hero">
+    <div>
+      <h1>Sai Rohit Muralikrishnan</h1>
+      <p>I am a research engineer at <a href="https://railtec.illinois.edu/">UIUC RailTEC</a>, where I use LiDAR to measure road surfaces at railway grade crossings.</p>
+      <p>Before that, I did my MEng in Autonomy and Robotics at the <a href="https://illinois.edu/">University of Illinois Urbana-Champaign</a>. I worked on robot grasping and multi-robot planning at the <a href="https://parasollab.web.illinois.edu/">Parasol Lab</a>, and interned at <a href="https://rivian.com/">Rivian</a>, where I built software for factory robots.</p>
+      <p>Earlier, I was a machine learning engineer at <a href="https://www.capestart.com/">CapeStart</a>, using large language models to summarize medical research. I studied mechanical engineering at <a href="https://vit.ac.in/">Vellore Institute of Technology</a>.</p>
+      <p>I am interested in robotics, computer vision and machine learning, and in building autonomous systems that can be used outside the lab.</p>
+      <!-- Icons: Lucide, https://lucide.dev (ISC license) -->
+      <p class="contact">
+        <a href="mailto:srm17@illinois.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Email</a>
+        <a href="data/Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg>CV</a>
+        <a href="tel:+19198678041"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Phone</a>
+        <a href="https://github.com/RohitMurali18/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+        <a href="https://www.linkedin.com/in/sai-rohit-murali/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+      </p>
     </div>
+    <figure>
+      <img src="media/me.jpg" width="640" height="602" alt="Sai Rohit and a cardboard cutout of a yellow furry creature, both making a peace sign">
+      <figcaption>Me (left)</figcaption>
+    </figure>
+  </div>
 
-    <!-- Timeline Section -->
-    <div style="padding:20px;width:100%;vertical-align:middle">
-      <h2>Experience Timeline</h2>
-      <div class="timeline">
-        <div class = "container right">
-          <div class="circle">
-            <a href="https://rivian.com/" target="_blank">
-            <img src="images\Rivian.png" alt="Rivian Logo">
-            </a>
+  <section id="projects">
+    <div class="rail">
+      <h2>Projects</h2>
+      <button type="button" id="pause" hidden>Pause videos</button>
+    </div>
+    <div>
+      <div class="project" id="text2grasp">
+        <video muted loop playsinline preload="none" width="960" height="540" poster="media/text2grasp.jpg" src="media/text2grasp.mp4" aria-label="A table with a phone, a cup, tape, a wheel and a remote. The prompt “cup, mobile” is typed, SAM3 masks only the cup and the phone, and grasps appear on those two."></video>
+        <div>
+          <p class="label">Parasol Lab, UIUC</p>
+          <h3>text2grasp: Text-Prompted 6-DoF Robotic Grasping</h3>
+          <p class="authors"><strong>Sai Rohit Muralikrishnan</strong></p>
+          <p>Open-vocabulary grasping for a real UR5 arm. From a prompt like “cup, mobile”, SAM3 segments only those objects in the RGB-D view, Contact-GraspNet predicts 6-DoF grasps on them, and the best top-down pose is published over ROS2.</p>
+          <p class="links"><a href="https://github.com/RohitMurali18/text2grasp" aria-label="Code for text2grasp">Code</a></p>
+        </div>
+      </div>
+
+      <div class="project">
+        <video muted loop playsinline preload="none" width="960" height="540" poster="media/drone.jpg" src="media/drone.mp4" aria-label="View from a drone flying through checkered gates in AirSim"></video>
+        <div>
+          <p class="label">ECE484 final project, UIUC</p>
+          <h3>Autonomous Drone Racing with Vision-&NoBreak;Aided Minimum Snap Trajectory Generation and MPC-Based Velocity Control</h3>
+          <p class="authors"><strong>Sai Rohit Muralikrishnan</strong>, Murali Karteek, Abhiram Annaluru, Ayush Tarachandani</p>
+          <p>An autonomous racing drone in AirSim, with MPC in the XY plane and PID for altitude and yaw. NanoSAM segments the gates to recalibrate its trajectory at 30–50 Hz, reaching 0.05 m tracking accuracy and 98.39% gate passage across 4+ environments.</p>
+          <p class="links"><a href="https://github.com/muralikarteek7/DroneRacer-MPC-Vision" aria-label="Code for the drone racing project">Code</a></p>
+        </div>
+      </div>
+
+      <div class="project">
+        <video muted loop playsinline preload="none" width="960" height="540" poster="media/driving.jpg" src="media/driving.mp4" aria-label="Street seen from a car, with the vehicles around it colored in as they are tracked"></video>
+        <div>
+          <p class="label">CS543 final project, UIUC</p>
+          <h3>From Vision to Understanding: Leveraging VLMs to Enable Autonomous Driving Decisions</h3>
+          <p class="authors"><strong>Sai Rohit Muralikrishnan</strong>, Murali Karteek, Brijesh Muthumanickam, Sridhar&nbsp;T</p>
+          <p>Scene understanding for VLM-based driving, from six nuScenes cameras. YOLOv8 and SAM2 track dynamic agents, while Farneback optical flow, Depth Anything and road segmentation recover the car's 3D ego-motion. We also tested SpatialBot on multi-camera reasoning.</p>
+          <p class="links"><a href="https://github.com/muralikarteek7/VLM4Autonomy-" aria-label="Code for From Vision to Understanding">Code</a></p>
+        </div>
+      </div>
+
+      <div class="project">
+        <video muted loop playsinline preload="none" width="960" height="540" poster="media/gemstack.jpg" src="media/gemstack.mp4" aria-label="Simulated GEM vehicle driving on a test track in Gazebo"></video>
+        <div>
+          <p class="label">CS588 Simulation Group, UIUC</p>
+          <h3>Simulation for GEMstack (Autonomous Driving Stack for GEM Vehicle)</h3>
+          <p class="authors"><strong>Sai Rohit Muralikrishnan</strong>, Harish Kumar Balaji, Vikram Raj, Praveen Kalva, Daniel Zhuang</p>
+          <p>A Gazebo digital twin of UIUC's Polaris GEM vehicles, with URDF vehicle and sensor models. A YAML layer configures maps, obstacles and agent behaviors for edge-case testing of the full autonomy stack. Used by 150+ students in two courses.</p>
+          <p class="links"><a href="https://github.com/harishkumarbalaji/POLARIS_GEM_Simulator" aria-label="Code for the GEMstack simulator">Code</a></p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="media/yolopose.png" width="960" height="540" loading="lazy" alt="Industrial parts on a black background, each with a green detection box">
+        <div>
+          <p class="label">CS444 final project, UIUC</p>
+          <h3>YOLOPose</h3>
+          <p class="authors"><strong>Sai Rohit Muralikrishnan</strong>, Harish Kumar Balaji, Vikram Raj, Yudai Yamada</p>
+          <p>Two-stage 6-DoF pose estimation for the OpenCV and Intrinsic bin-picking challenge. A YOLO detector fuses RGB and depth to find each part, then the ResNet-18 pose network I designed regresses its translation and rotation.</p>
+          <p class="links"><a href="https://github.com/nvikramraj/6-DoF-Pose-Model" aria-label="Code for YOLOPose">Code</a></p>
+        </div>
+      </div>
+
+      <div class="project">
+        <video muted loop playsinline preload="none" width="960" height="540" poster="media/sketchur3.jpg" src="media/sketchur3.mp4" aria-label="Robot arm holding a pen and drawing on paper"></video>
+        <div>
+          <p class="label">ECE470 final project, UIUC</p>
+          <h3>SketchUR3</h3>
+          <p class="authors"><strong>Sai Rohit Muralikrishnan</strong>, Mei Han</p>
+          <p>A UR3 arm that redraws images on paper. OpenCV extracts the contours, a coordinate transform maps them to the workspace, and ROS traces them with inverse kinematics, using MoveJ between strokes and MoveL while drawing.</p>
+          <p class="links"><a href="https://github.com/RohitMurali18/SketchUR3" aria-label="Code for SketchUR3">Code</a></p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="media/websight.png" width="960" height="540" loading="lazy" alt="Event page built with WebSight, next to its report: one serious accessibility problem, links that rely on color alone, and 8 of 8 links working">
+        <div>
+          <p class="label">CS568 final project, UIUC</p>
+          <h3>WebSight: Render-to-Text Feedback for Accessible Website Creation</h3>
+          <p class="authors">Syed Muneeb Hoda, Andrew Chen, Shraddhaa Mohan, <strong>Sai Rohit Muralikrishnan</strong>, Kevin Cruz Lopez</p>
+          <p>A VS Code prototype that turns Playwright renders, accessibility trees and axe-core audits into plain-language feedback for blind and low-vision web creators. I built the link checker, which verifies every link and suggests fixes for broken anchors.</p>
+          <p class="links"><a href="https://github.com/shraddhaamohan/cs568-final-project" aria-label="Code for WebSight">Code</a> <a href="https://github.com/shraddhaamohan/cs568-final-project/blob/main/websight/CS568_Abstract_FP.pdf" aria-label="Abstract for WebSight, PDF">Abstract</a></p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="media/music.png" width="960" height="540" loading="lazy" alt="Table of prompts with the detected emotion and the key, tempo and instruments chosen for each">
+        <div>
+          <p class="label">CS598 final project, UIUC</p>
+          <h3>Music Generation: Emotion-Adaptive</h3>
+          <p class="authors"><strong>Sai Rohit Muralikrishnan</strong>, Aditya Pillai, Dhruv Agarwal</p>
+          <p>Real-time text-to-music conditioned on emotion. DistilBERT, LoRA-tuned on GoEmotions, classifies the prompt, a music-theory mapping sets key, tempo and instruments, and a transformer generates the MIDI. A KV cache cuts decoding time by 35%.</p>
+          <p class="links"><a href="https://github.com/RohitMurali18/Music-Generation-Emotion-Adaptive" aria-label="Code for the music generation project">Code</a></p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="media/caravan.png" width="960" height="540" loading="lazy" alt="Floor plan of the caravan">
+        <div>
+          <p class="label">Techgium finalist</p>
+          <h3>Smart Caravan</h3>
+          <p class="authors"><strong>Sai Rohit Muralikrishnan</strong>, Rathan Nidhi Kumaran, Shalen Brisil</p>
+          <p>Concept for an autonomous off-grid caravan that combines LiDAR, radar and GPS sensing with a dual-energy system, biometric security and space-saving interiors. Selected as a finalist from 30,000+ participants.</p>
+        </div>
+      </div>
+
+      <div class="project">
+        <img src="media/water.png" width="960" height="540" loading="lazy" alt="Diagram of water sensors feeding a NodeMCU, a database and a neural network">
+        <div>
+          <p class="label">VIT</p>
+          <h3>IoT-Based Water Quality Monitoring and Prediction</h3>
+          <p class="authors"><strong>Sai Rohit Muralikrishnan</strong></p>
+          <p>An IoT system that streams pH, temperature and conductivity readings from a NodeMCU to a neural network, which predicts water quality in real time with 88% accuracy. It alerts users before the water becomes unsafe.</p>
+          <p class="links"><a href="data/WaterQualityPrediction.pdf" aria-label="Report on water quality prediction, PDF">Report</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="papers">
+    <h2>Papers</h2>
+    <div>
+      <div class="paper">
+        <p class="label">RIACT'23</p>
+        <h3>Neuro-Mechanical AI fusion: A paradigm of wearable assistance for cervical impairments</h3>
+        <p class="authors"><strong>Sai Rohit Muralikrishnan</strong>, Manish S. Kumar, R. Kalaipriyan, Arockia Selvakumar Arockia Doss</p>
+        <p>A wearable cervical collar that uses AI and sensors to follow neck movements and support people with neck impairments.</p>
+        <p class="links"><a href="https://pubs.aip.org/aip/acp/article-abstract/3216/1/050004/3305247/Neuro-Mechanical-AI-fusion-A-paradigm-of-wearable?redirectedFrom=fulltext" aria-label="Paper on the wearable cervical collar">Paper</a></p>
+      </div>
+
+      <div class="paper">
+        <p class="label">i'PACT'2021</p>
+        <h3>Speed Controlled Lane Switching Embedded Mechanism</h3>
+        <p class="authors"><strong>Sai Rohit Muralikrishnan</strong>, Kalaipriyan Ramalingam, Sarvesh Krishnan, S&nbsp;Shridevi</p>
+        <p>A computer vision and Arduino system that helps drivers switch lanes based on vehicle speed.</p>
+        <p class="links"><a href="https://ieeexplore.ieee.org/document/9696902" aria-label="Paper on speed controlled lane switching">Paper</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div>
+      <div class="place">
+        <img src="images/uiuclogo.png" width="186" height="186" loading="lazy" alt="">
+        <div>
+          <div class="job">
+            <h3><a href="https://railtec.illinois.edu/">UIUC RailTEC</a></h3>
+            <p class="date"><span>Oct</span> 2026 – Present</p>
+            <p class="role">Research Engineer</p>
+            <p>Working on a LiDAR pipeline that finds the road surface at railway grade crossings, so its elevation can be measured. It covers 60,000+ track inspection scans from the Federal Railroad Administration, needs no labeled data, and has a median road-direction error of 4.7° against survey measurements.</p>
           </div>
-          <div class="content">
-            <div class="date">May 2025</div>
-            <h2>Rivian</h2>
-            <p class="description"><strong>Robotics Intern</strong></p>
-            <p class="description">
-              Building robots and vision systems 
-            </p>
+
+          <div class="job">
+            <h3><a href="https://parasollab.web.illinois.edu/">Parasol Lab</a> <small>UIUC</small></h3>
+            <p class="date"><span>Jan</span> 2026 – <span>Aug</span> 2026</p>
+            <p class="role">Graduate Research Assistant</p>
+            <p>Worked on multi-robot task and motion planning. Built a closed-loop grasping system on a real UR5 arm, from the depth camera and <a href="#text2grasp">text2grasp</a> to moving the robot.</p>
+          </div>
+
+          <div class="job">
+            <h3><a href="https://siebelschool.illinois.edu/academics/courses/cs588">CS588: Autonomous Vehicle Systems</a> <small>UIUC</small></h3>
+            <p class="date"><span>Jan</span> 2026 – <span>May</span> 2026</p>
+            <p class="role">Graduate Course Assistant</p>
+            <p>Mentored 60+ graduate students on state estimation, perception and sensor calibration.</p>
           </div>
         </div>
+      </div>
 
-
-        </div>
-        <div class="container left">
-          <div class="circle">
-            <a href="https://grainger.illinois.edu/" target="_blank">
-              <img src="images/uiuclogo.png" alt="UIUC Logo">
-            </a>
-          </div>
-          <div class="content">
-            <div class="date">August 2024</div>
-            <h2>University of Illinois - Urbana Champaign</h2>
-            <p class="description"><strong>MEng Robotics and Autonomy</strong></p>
-            <p class="description">
-              Entered UIUC as a graduate robotics student specializing in AI and perception.
-            </p>
+      <div class="place">
+        <img src="images/Rivian.png" width="800" height="776" loading="lazy" alt="">
+        <div>
+          <div class="job">
+            <h3><a href="https://rivian.com/">Rivian</a></h3>
+            <p class="date"><span>May</span> 2025 – <span>Dec</span> 2025</p>
+            <p class="role">Robotics Integration Intern</p>
+            <p>Built tools that automatically check FANUC robot programs and safety settings, which cut validation time by 98% across 1,000+ robots. Also built a gateway for remote diagnostics and a service that alerts engineers to critical faults.</p>
           </div>
         </div>
+      </div>
 
-        <div class="container right">
-          <div class="circle">
-            <a href="https://www.capestart.com" target="_blank">
-              <img src="images/capestartlogo.jpeg" alt="Capestart Logo">
-            </a>
-          </div>
-          <div class="content">
-            <div class="date">November 2023 - May 2024</div>
-            <h2>Capestart</h2>
-            <p class="description"><strong>Associate Software Engineer - Machine Learning</strong></p>
-            <p class="description">
-              Optimized data collection and developed a pipeline for medical research summaries 
-              using GPT models, improving accuracy and standardization in a GenAI-based 
-              literature review tool.
-            </p>
+      <div class="place">
+        <img src="images/capestartlogo.jpeg" width="200" height="200" loading="lazy" alt="">
+        <div>
+          <div class="job">
+            <h3><a href="https://www.capestart.com/">CapeStart</a></h3>
+            <p class="date"><span>Nov</span> 2023 – <span>May</span> 2024</p>
+            <p class="role">Associate Machine Learning Engineer</p>
+            <p>Improved data extraction from 10,000+ medical records with LangChain, Kor and GPT-4, from 71% to 85% accuracy. Also designed a pipeline for summarizing medical articles that reached 84.14% accuracy.</p>
           </div>
         </div>
+      </div>
 
-        <div class="container left">
-          <div class="circle">
-            <a href="https://vit.ac.in" target="_blank">
-              <img src="images/vitlogo.jpg" alt="VIT Logo">
-            </a>
-          </div>
-          <div class="content">
-            <div class="date">August 2023</div>
-            <h2>Vellore Institute of Technology</h2>
-            <p class="description"><strong>Graduation!!!</strong></p>
-            <p class="description">
-              Graduated from VIT with a B.Tech in Mechanical Engineering.
-            </p>
+      <div class="place">
+        <img src="images/mmforgingslogo.png" width="1471" height="1458" loading="lazy" alt="">
+        <div>
+          <div class="job">
+            <h3><a href="https://mmforgings.com">MM Forgings</a></h3>
+            <p class="date"><span>Jun</span> 2023 – <span>Oct</span> 2023</p>
+            <p class="role">Automation Intern</p>
+            <p>Part of the industrial automation division, which makes low-cost and special-purpose machines.</p>
           </div>
         </div>
+      </div>
 
-        <div class="container right">
-          <div class="circle">
-            <a href="https://mmforgings.com" target="_blank">
-              <img src="images/mmforgingslogo.png" alt="MM Forgings Logo">
-            </a>
-          </div>
-          <div class="content">
-            <div class="date">June 2023 - October 2023</div>
-            <h2>MM Forgings</h2>
-            <p class="description"><strong>Automation Intern</strong></p>
-            <p class="description">
-              Part of the industrial Automation division that manufactures low-cost and 
-              special-purpose machines.
-            </p>
+      <div class="place">
+        <img src="images/uwlogo.png" width="905" height="905" loading="lazy" alt="">
+        <div>
+          <div class="job">
+            <h3><a href="https://terrabyte.acs.uwinnipeg.ca/">University of Winnipeg</a> <small>TerraByte Research Team</small></h3>
+            <p class="date"><span>May</span> 2022 – <span>Sep</span> 2022</p>
+            <p class="role">Mitacs Globalink Research Intern</p>
+            <p>Worked with Professors Christopher Henry, Michael Beck and Christopher Bidinosti on digital agriculture. Built a bulk download server for plant datasets with a C++ GUI, and used power laws to predict model accuracy without full training.</p>
           </div>
         </div>
+      </div>
 
-        <div class="container left">
-          <div class="circle">
-            <a href="https://terrabyte.acs.uwinnipeg.ca/" target="_blank">
-              <img src="images/uwlogo.png" alt="University of Winnipeg Logo">
-            </a>
-          </div>
-          <div class="content">
-            <div class="date">May 2022 - September 2022</div>
-            <h2>University of Winnipeg - Terrabyte Research Team</h2>
-            <p class="description"><strong>Mitacs Globalink Research Intern</strong></p>
-            <p class="description">
-              Collaborated with Professors Christopher Henry, Michael Beck, and Christopher Bidinosti 
-              on digital agriculture, optimizing a server portal, enhancing GUI, and applying 
-              power law for model accuracy.
-            </p>
+      <div class="place">
+        <img src="images/vitlogo.jpg" width="850" height="885" loading="lazy" alt="">
+        <div>
+          <div class="job">
+            <h3><a href="https://vit.ac.in/">VIT Chennai</a> <small>Center of Advanced Data Science</small></h3>
+            <p class="date"><span>Jun</span> 2021 – <span>Aug</span> 2021</p>
+            <p class="role">Summer Research Intern</p>
+            <p>Worked with Prof. Shridevi S on algorithms for lane detection and autonomous driving.</p>
           </div>
         </div>
+      </div>
 
-        <div class="container right">
-          <div class="circle">
-            <a href="https://vit.ac.in" target="_blank">
-              <img src="images/vitlogo.jpg" alt="VIT Logo">
-            </a>
-          </div>
-          <div class="content">
-            <div class="date">June 2021 - August 2021</div>
-            <h2>VIT Chennai - Center of Advanced Data Science</h2>
-            <p class="description"><strong>Summer Research Intern</strong></p>
-            <p class="description">
-              Collaborated with Prof. Shridevi S on algorithms for lane detection 
-              and autonomous driving.
-            </p>
-          </div>
-        </div>
-
-        <div class="container left">
-          <div class="circle">
-            <a href="https://www.tvsmotor.com/about-us/overview" target="_blank">
-              <img src="images/tvslogo.png" alt="TVS Logo">
-            </a>
-          </div>
-          <div class="content">
-            <div class="date">February 2021 - March 2021</div>
-            <h2>TVS</h2>
-            <p class="description"><strong>Intern</strong></p>
-            <p class="description">
-              Interned at TVS Training and Services Limited, contributing to vehicle assembly, 
-              engine dismantling, and vehicle systems.
-            </p>
-          </div>
-        </div>
-
-        <div class="container right">
-          <div class="circle">
-            <a href="https://vit.ac.in" target="_blank">
-              <img src="images/vitlogo.jpg" alt="VIT Logo">
-            </a>
-          </div>
-          <div class="content">
-            <div class="date">August 2019</div>
-            <h2>Vellore Institute of Technology</h2>
-            <p class="description"><strong>B.Tech Mechanical Engineering</strong></p>
-            <p class="description">
-              Entered VIT as an undergraduate student majoring in mechanical engineering.
-            </p>
+      <div class="place">
+        <img src="media/tvslogo.png" width="210" height="215" loading="lazy" alt="">
+        <div>
+          <div class="job">
+            <h3><a href="https://www.tvsmotor.com/about-us/overview">TVS</a></h3>
+            <p class="date"><span>Feb</span> 2021 – <span>Mar</span> 2021</p>
+            <p class="role">Intern</p>
+            <p>Helped with vehicle assembly, engine dismantling and vehicle systems.</p>
           </div>
         </div>
       </div>
     </div>
+  </section>
 
-    <!-- Academic Projects Section -->
-    <div style="padding:20px; width:100%; vertical-align:middle;">
-      <h2 class="section-title">Academic Projects</h2>
-    </div>
-
-    <div class="projects-container">
-    
-    <!-- Project: Simulation for GEMstack -->
-<div class="project-item">
-  <div class="project-thumbnail">
-    <img src="images/high_bay_3d.gif" alt="GEMstack Simulation" style="width: 400px; height: 250; object-fit: contain; display: block; margin: 0 auto;">
-  </div>
-  <div class="project-details">
-    <h3 class="project-title">Simulation for GEMstack (Autonomous Driving Stack for GEM Vehicle)</h3>
-    <p class="authors">Sai Rohit Muralikrishnan, Harish Kumar Balaji, Vikram Raj, Praveen Kalva, Daniel Zhuang</p>
-    <p class="links">
-      <a href="https://github.com/harishkumarbalaji/POLARIS_GEM_Simulator" target="_blank">Github</a>
-    </p>
-    <p class="description">
-      Developed core simulation infrastructure for the GEMstack autonomous vehicle platform as part of the CS588 Simulation Group.
-      Developed a YAML-based Gazebo simulation framework for GEMstack, enabling dynamic scenario creation and realistic 3D environments to test the full perception, planning, and control stack.
-    </p>
-  </div>
-</div>
-    
-    <!-- Project: YOLOPose -->
-<div class="project-item">
-  <div class="project-thumbnail">
-    <img src="images/YOLOPose.png" alt="YOLOPose 6-DoF Detection" style="width: 400px; height: 225; object-fit: contain; display: block; margin: 0 auto;">
-  </div>
-  <div class="project-details">
-    <h3 class="project-title">YOLOPose</h3>
-    <p class="authors">Sai Rohit Muralikrishnan, Harish Kumar Balaji, Vikram Raj, Yudai Yamada</p>
-    <p class="links">
-      <a href="https://github.com/nvikramraj/6-DoF-Pose-Model" target="_blank">Github</a>
-    </p>
-    <p class="description">
-      A take on finding 6 Degrees of Freedom which a robot arm can use to pick up an industrial warehouse part using computer vision.
-    </p>
-  </div>
-</div>
-
-      <!-- Project: Music Generation: Emotion-Adaptive -->
-<div class="project-item">
-  <div class="project-thumbnail">
-<img src="images/MusicGen.png" 
-     alt="Emotion-Aware Music Generator" 
-     style="width: 400px; height: 225; object-fit: contain; display: block; margin: 0 auto;">
-  </div>
-  <div class="project-details">
-    <h3 class="project-title">Music Generation: Emotion-Adaptive</h3>
-    <p class="authors">Sai Rohit Muralikrishnan, Aditya Pillai, Dhruv Agarwal</p>
-    <p class="links">
-      <a href="https://github.com/RohitMurali18/Music-Generation-Emotion-Adaptive" target="_blank">Github</a>
-    </p>
-    <p class="description">
-      This project implements an Emotion-Aware Music Generator (EAMG) that turns natural-language prompts into 
-      emotion-aligned music in real time. It uses a LoRA-tuned DistilBERT to classify emotions, maps them to 
-      musical parameters using music theory, and generates MIDI via a transformer model with KV caching for 
-      low-latency output.
-    </p>
-  </div>
-</div>
-
-
-      <!-- Project #1 -->
-      <div class="project-item">
-        <div class="project-thumbnail">
-          <img src="images/racevideo.gif" alt="Drone Project">
-        </div>
-        <div class="project-details">
-          <h3 class="project-title">
-            Autonomous Drone Racing with Vision-Aided Minimum Snap Trajectory Generation and MPC-Based Velocity Control
-          </h3>
-          <p class="authors">
-            Sai Rohit Muralikrishnan, Murali Karteek, Abhiram Annaluru, Ayush Tarachandani
-          </p>
-          <p class="links">
-            <a href="https://github.com/muralikarteek7/Drone_Vision_control" target="_blank">Github</a>
-          </p>
-          <p class="description">
-            Developed a vision-guided system in AirSim for drone racing, featuring minimum snap 
-            trajectory generation with spline interpolation. Implemented MPC for planar control and 
-            PID for elevation to ensure precise gate navigation and real-time adjustments.
-          </p>
+  <section id="education">
+    <h2>Education</h2>
+    <div>
+      <div class="place">
+        <img src="images/uiuclogo.png" width="186" height="186" loading="lazy" alt="">
+        <div>
+          <div class="job">
+            <h3><a href="https://illinois.edu/">University of Illinois Urbana-Champaign</a></h3>
+            <p class="date"><span>Aug</span> 2024 – <span>May</span> 2026</p>
+            <p class="role">MEng in Autonomy and Robotics</p>
+            <p>Specialized in AI and perception.</p>
+          </div>
         </div>
       </div>
 
-      <!-- Project #2 -->
-      <div class="project-item">
-        <div class="project-thumbnail">
-          <img src="images/output.gif" alt="VLM4autonomy">
-        </div>
-        <div class="project-details">
-          <h3 class="project-title">
-            FROM VISION TO UNDERSTANDING : Leveraging VLMs to enable autonomous driving decisions
-          </h3>
-          <p class="authors">
-            Sai Rohit Muralikrishnan, Murali Karteek, Brijesh Muthumanickam, Sridhar T
-          </p>
-          <p class="links">
-            <a href="https://github.com/muralikarteek7/VLM4Autonomy-" target="_blank">Github</a>
-          </p>
-          <p class="description">
-            Integrated advanced VLMs like SpatialBot with multi-camera setups to enhance autonomous driving decisions. Developed pipelines for object tracking (YOLOv8, SAM2) and ego-vehicle motion estimation (optical flow, depth mapping), optimizing real-time navigation in dynamic environments.
-          </p>
-        </div>
-      </div>
-
-      <!-- Project #3 -->
-      <div class="project-item">
-        <div class="project-thumbnail">
-          <img src="images/demo.gif" alt="SketchUR3">
-        </div>
-        <div class="project-details">
-          <h3 class="project-title">SketchUR3</h3>
-          <p class="authors">
-            Sai Rohit Muralikrishnan, Mei Han
-          </p>
-          <p class="links">
-            <a href="https://github.com/RohitMurali18/SketchUR3" target="_blank">Github</a>
-          </p>
-          <p class="description">
-            Implemented a ROS-based framework integrating OpenCV for contour detection, coordinate 
-            transformations for workspace mapping, and motion planning (MoveJ and MoveL) to replicate 
-            images with high precision.
-          </p>
-        </div>
-      </div>
-
-      <!-- Project #4 -->
-      <div class="project-item">
-        <div class="project-thumbnail">
-          <img src="images/SmartCaravan.png" alt="SmartCaravan">
-        </div>
-        <div class="project-details">
-          <h3 class="project-title">Smart Caravan</h3>
-          <p class="authors">
-            Sai Rohit Muralikrishnan, Rathan Nidhi Kumaran, Shalen Brisil
-          </p>
-          <p class="description">
-            Ideated an autonomous caravan solution incorporating LIDAR, RADAR, GPS, and biometric security 
-            to enhance safety and automation. Designed a dual-energy system and space-saving amenities for 
-            off-grid travel, earning finalist recognition among 30,000+ participants in the Techgium 2021 
-            competition.
-          </p>
-        </div>
-      </div>
-
-      <!-- Project #5 -->
-      <div class="project-item">
-        <div class="project-thumbnail">
-          <img src="images/tarp.png" alt="TARP">
-        </div>
-        <div class="project-details">
-          <h3 class="project-title">IoT-Based Water Quality Monitoring and Prediction</h3>
-          <p class="authors">Sai Rohit Muralikrishnan</p>
-          <p class="links">
-            <a href="data/WaterQualityPrediction.pdf" target="_blank">PDF</a>
-          </p>
-          <p class="description">
-            Developed an IoT system using pH, temperature, and conductivity sensors with neural networks 
-            to monitor and predict water quality in real time, achieving 88% accuracy and enabling 
-            proactive measures for household and environmental applications through cloud integration.
-          </p>
-        </div>
-      </div>
-    </div> <!-- End of Projects Section -->
-
-    <table>
-      <tr>
-        <td style="padding:20px;width:100%;vertical-align:middle">
-          <h2>Research Articles</h2>
-        </td>
-      </tr>
-
-      <!-- Research Article 1 -->
-      <tr>
-        <td style="padding:20px;width:75%;vertical-align:middle">
-          <a href="https://ieeexplore.ieee.org/document/9696902">
-            <span class="papertitle">Speed Controlled Lane Switching Embedded Mechanism</span>
-          </a>
-          <br>
-          <a href="#">Sai Rohit Muralikrishnan</a>,
-          <a href="#">Kalaipriyan Ramalingam</a>,
-          <a href="#">Sarvesh Krishnan</a>,
-          <a href="#">S Shridevi</a>
-          <br>
-          <em>i'PACT'2021</em>
-          <br>
-          <a href="https://ieeexplore.ieee.org/document/9696902">IEEE Xplore Link</a>
-          <p>
-            The paper presents an embedded mechanism that uses computer vision and Arduino to assist 
-            drivers in switching lanes based on vehicle speed, aiming to enhance road safety and 
-            prevent accidents.
-          </p>
-        </td>
-      </tr>
-
-      <!-- Research Article 2 -->
-      <tr>
-        <td style="padding:20px;width:75%;vertical-align:middle">
-          <a href="https://pubs.aip.org/aip/acp/article-abstract/3216/1/050004/3305247/Neuro-Mechanical-AI-fusion-A-paradigm-of-wearable?redirectedFrom=fulltext">
-            <span class="papertitle">
-              Neuro-Mechanical AI fusion: A paradigm of wearable assistance for cervical impairments
-            </span>
-          </a>
-          <br>
-          <a href="#">Sai Rohit Muralikrishnan</a>,
-          <a href="#">Manish S. Kumar</a>,
-          <a href="#">R. Kalaipriyan</a>,
-          <a href="#">Arockia Selvakumar Arockia Doss</a>
-          <br>
-          <em>RIACT'23</em>
-          <br>
-          <a href="https://pubs.aip.org/aip/acp/article-abstract/3216/1/050004/3305247/Neuro-Mechanical-AI-fusion-A-paradigm-of-wearable?redirectedFrom=fulltext">
-            AIP Publication Link
-          </a>
-          <p>
-            The paper introduces a dynamic wearable assistive cervical collar that uses AI and 
-            sensors to monitor neck movements, providing personalized support for people with 
-            neck impairments to improve mobility, posture, and recovery.
-          </p>
-        </td>
-      </tr>
-    </table>
-
-    <!-- Achievements Section -->
-    <div style="padding:20px;width:100%;vertical-align:middle">
-      <h2>Achievements</h2>
-      <ul>
-        <li>Outstanding Presentation Award at RIACT'23.</li>
-        <li>Finalist at Techgium'22 conducted by Larsen & Toubro, with over 30,000 participants across India.</li>
-        <li>Awarded the Mitacs Globalink Research Fellowship.</li>
-        <li>Presented at Randy Kobes Symposium'22.</li>
-      </ul>
-    </div>
-
-    <!-- Skills Section -->
-    <div style="padding:20px;width:100%;vertical-align:middle">
-      <h2>Skills</h2>
-      <div class="skills-container">
-        <div class="skill-card">
-          <img src="https://img.icons8.com/color/48/000000/python.png" alt="Python">
-          <p>Python</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/?size=100&id=jH4BpkMnRrU5&format=png&color=000000" alt="PyTorch">
-          <p>PyTorch</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/color/48/000000/tensorflow.png" alt="TensorFlow">
-          <p>TensorFlow</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/color/48/000000/c-plus-plus-logo.png" alt="C++">
-          <p>C++</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/color/48/000000/git.png" alt="Git">
-          <p>Git</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/?size=100&id=VLKafOkk3sBX&format=png&color=000000" alt="Azure">
-          <p>Azure</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/color/48/000000/opencv.png" alt="OpenCV">
-          <p>OpenCV</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/ios-filled/50/000000/artificial-intelligence.png" alt="Langchain">
-          <p>Langchain</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/dusk/48/000000/artificial-intelligence.png" alt="LlamaIndex">
-          <p>LlamaIndex</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/color/48/000000/robot.png" alt="Gazebo">
-          <p>Gazebo</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/color/48/000000/robot-2.png" alt="ROS">
-          <p>ROS</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://handwiki.org/wiki/images/thumb/a/ae/Keras_logo.svg/512px-Keras_logo.svg.png" alt="Keras">
-          <p>Keras</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://cdn-icons-png.flaticon.com/512/10273/10273524.png" alt="Reinforcement Learning">
-          <p>Reinforcement Learning</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://img.icons8.com/color/48/000000/solidworks.png" alt="SolidWorks">
-          <p>SolidWorks</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://logos-marcas.com/wp-content/uploads/2020/12/MATLAB-Logo.png" alt="MATLAB">
-          <p>MATLAB</p>
-        </div>
-        <div class="skill-card">
-          <img src="https://is2-ssl.mzstatic.com/image/thumb/Purple115/v4/2e/7b/43/2e7b43a1-94c8-89ed-e6b9-e9b93c78ca3c/AppIcon-0-0-1x_U007emarketing-0-0-0-6-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/1200x630wa.png" alt="Airsim">
-          <p>Airsim</p>
+      <div class="place">
+        <img src="images/vitlogo.jpg" width="850" height="885" loading="lazy" alt="">
+        <div>
+          <div class="job">
+            <h3><a href="https://vit.ac.in/">Vellore Institute of Technology</a></h3>
+            <p class="date"><span>Aug</span> 2019 – <span>Jun</span> 2023</p>
+            <p class="role">B.Tech in Mechanical Engineering</p>
+            <p>Advised by <a href="https://www.linkedin.com/in/arockia-selvakumar-arockia-doss-13804455/">Professor Arockia Selvakumar Arockia Doss</a>.</p>
+          </div>
         </div>
       </div>
     </div>
-  </body>
+  </section>
+
+  <section id="achievements">
+    <h2>Achievements</h2>
+    <ul>
+      <li>Outstanding Presentation Award at RIACT'23.</li>
+      <li>Finalist at Techgium'22 conducted by Larsen &amp; Toubro, with over 30,000 participants across India.</li>
+      <li>Awarded the Mitacs Globalink Research Fellowship.</li>
+      <li>Presented at the 17th Annual Randy Kobes Symposium, 2022.</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <dl>
+      <dt>Languages</dt>
+      <dd>C++, C, Embedded C, Python, Bash, MATLAB, SQL</dd>
+      <dt>Robotics</dt>
+      <dd>ROS1/ROS2, ZMQ, motion planning, MPC, PID, sensor fusion, Kalman filtering, SLAM, IMU, GNSS</dd>
+      <dt>Simulation</dt>
+      <dd>CARLA, AirSim, Gazebo, Isaac Sim, RViz, Omniverse</dd>
+      <dt>Machine learning</dt>
+      <dd>PyTorch, TensorFlow, Keras, OpenCV, Open3D, YOLOv8, SAM3, reinforcement learning, LangChain, LlamaIndex, LangGraph</dd>
+      <dt>Tools</dt>
+      <dd>Docker, CMake, Bazel, Linux, FastAPI, Git, Terraform, AWS, Azure, SolidWorks</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>© 2026 Sai Rohit Muralikrishnan</footer>
+
+<script src="main.js"></script>
+</body>
 </html>
