@@ -77,7 +77,6 @@ section > h2, .rail { position: sticky; top: 84px; align-self: start; }
 .date span { display: inline-block; width: 2.02em; }   /* months get equal widths, so months, years and dashes line up */
 .role { margin-bottom: 4px; color: var(--deep); font-weight: 500; }
 h3 a { color: inherit; }
-h3 small { display: inline-block; color: var(--muted); font: 400 14px Inter, sans-serif; }
 
 ul { margin: 0; padding-left: 18px; }
 li + li { margin-top: 8px; }
